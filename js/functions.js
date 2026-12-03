@@ -1,5 +1,5 @@
 /**
- * @version 3.0.0
+ * @version 3.0.8
  * @package GuardianSuit - Multilanguage Captive Portal Template for OPNsense
  * @author Mirosław Majka (mix@proask.pl)
  * @copyright (C) 2025 Mirosław Majka <mix@proask.pl>
@@ -41,7 +41,7 @@ let settings = {},
         sr: "sr-RS", ss: "ss-SZ", st: "st-LS", sv: "sv-SE", sw: "sw-KE", sy: "ar-SY", ta: "ta-IN", te: "te-IN", tg: "tg-TJ", th: "th-TH", ti: "ti-ER",
         tl: "tl-PH", tn: "tn-BW", to: "to-TO", tr: "tr-TR", uk: "uk-UA", ur: "ur-PK", uz: "uz-UZ", vi: "vi-VN", xh: "xh-ZA", yi: "he-IL", zh: "zh-CN",
         zu: "zu-ZA"
-    };
+    },
     qrScannerActive = false,
     qrScannerResolve = null;
 
@@ -66,9 +66,16 @@ var loadedStyles = new Set();
 
 const isAllowedAttr = (attr) => allowedAttrs.includes(attr.toLowerCase()) || attr.toLowerCase().startsWith('data-');
 
-const loadJson = (path, file) => {
-    return $.ajax({ url: `${path}/${file}.json`, dataType: 'json' });
-}
+const loadJson = async (path, file) => {
+    const url = `${path}/${file}.json`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`Failed to load JSON "${url}": ${response.status}`);
+    }
+
+    return response.json();
+};
 
 const waitForObject = async (element, maxWait = 2000) => {
     const startTime = Date.now();
@@ -90,26 +97,42 @@ const updateUIWithLangText = (texts) => {
     Object.entries(texts).forEach(([key, value]) => {
         if (key.startsWith('attr_')) {
             const targetId = key.replace('attr_', '');
-            if (typeof value === 'object') {
+            const target = document.getElementById(targetId);
+            if (target && value && typeof value === 'object') {
                 Object.entries(value).forEach(([attrName, attrValue]) => {
                     if (isAllowedAttr(attrName)) {
-                        $(`#${targetId}`).attr(attrName, attrValue);
+                        if (attrValue == null) {
+                            target.removeAttribute(attrName);
+                        } else {
+                            target.setAttribute(attrName, attrValue);
+                        }
                     }
                 });
             }
         } else if (settings.layout.enable_menu && key.includes('menu') && typeof value === 'object') {
             preparedMenu = buildOffcanvasMenu(value, texts);
-        } else if (typeof value === 'object' && !key.includes('menu')) {
-            const content = Object.entries(value)
-            .map(([k, v]) => `<div class="${k}">${v}</div>`)
-            .join('');
-            $(`#${key}`).html(content);
+        } else if (value && typeof value === 'object' && !key.includes('menu')) {
+            const target = document.getElementById(key);
+            if (target) {
+                const content = document.createDocumentFragment();
+                Object.entries(value).forEach(([className, html]) => {
+                    const element = document.createElement('div');
+                    element.className = className;
+                    element.innerHTML = html ?? '';
+                    content.appendChild(element);
+                });
+                target.replaceChildren(content);
+            }
         } else if (key.includes('pagetitle')) {
-            $('title').text(value);
+            document.title = value ?? '';
         } else if (key.includes('_placeholder')) {
-            $(`#${key.replace('_placeholder', '')}`).attr('placeholder', value);
+            const target = document.getElementById(key.replace('_placeholder', ''));
+            target?.setAttribute('placeholder', value ?? '');
         } else {
-            $(`#${key}`).text(value);
+            const target = document.getElementById(key);
+            if (target) {
+                target.textContent = value ?? '';
+            }
         }
     });
 };
@@ -345,52 +368,41 @@ $.handleMenuModalClick = function(el) {
 };
 
 $.getMultiResources = function(batch, basePath) {
-    var executeInOrder = function(source, code, resolve) {
-        if (source == batch[0]) {
-            batch.shift();
+    const resources = batch.map(source => {
+        let url = source;
 
+        if (!source.includes('/')) {
+            const folderPath = basePath ? `${basePath}/` : '';
+            if (source.endsWith('.js')) {
+                url = `js/${folderPath}${source}`;
+            } else if (source.endsWith('.css')) {
+                url = `css/${folderPath}${source}`;
+            }
+        }
+
+        return fetch(url, { cache: 'force-cache' })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Failed to load resource "${url}": ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(code => ({ source, code }));
+    });
+
+    return Promise.all(resources).then(loadedResources => {
+        loadedResources.forEach(({ source, code }) => {
             if (source.endsWith('.js') && !loadedScripts.has(source)) {
                 Function(`"use strict";${code}`)($);
                 loadedScripts.add(source);
             } else if (source.endsWith('.css') && !loadedStyles.has(source)) {
-                var style = document.createElement('style');
+                const style = document.createElement('style');
                 style.textContent = code;
                 document.head.appendChild(style);
                 loadedStyles.add(source);
             }
-
-            resolve();
-        } else {
-            setTimeout(function() { executeInOrder(source, code, resolve); }, 10);
-        }
-    };
-
-    var _arr = $.map(batch, function(source) {
-        var url = source;
-
-        if (!source.includes('/')) {
-            var folderPath = basePath ? basePath + '/' : '';
-            if (source.endsWith('.js')) {
-                url = 'js/' + folderPath + source;
-            } else if (source.endsWith('.css')) {
-                url = 'css/' + folderPath + source;
-            }
-        }
-
-        return new Promise(function(resolve) {
-            $.ajax({
-                type: "GET",
-                url: url,
-                dataType: "text",
-                cache: true,
-                success: function(code) { executeInOrder(source, code, resolve); }
-            });
         });
     });
-
-    _arr.push($.Deferred(function(deferred) { $(deferred.resolve); }));
-
-    return $.when.apply($, _arr);
 };
 
 $.getUrlparams = () => {
@@ -448,8 +460,8 @@ $.loadLangs = async (language = settings.default_lang) => {
                 </div>
             `;
 
-            $('.menu-wrapper').remove();
-            $('.captiveportal').prepend(offcanvasHtml);
+            document.querySelectorAll('.menu-wrapper').forEach(menu => menu.remove());
+            document.querySelector('.captiveportal')?.insertAdjacentHTML('afterbegin', offcanvasHtml);
 
             const menuEl = document.getElementById('menu');
             const trigger = document.querySelector('.menu-trigger');
@@ -598,13 +610,30 @@ $.setLangLayout = (langs, selectedLang, container) => {
 $.clientInfo = async (data, selector = null) => {
     await waitForObject(langText);
 
-    const container = selector ? $(selector) : $(`#cp_portal_event_${data.authType}`);
+    const container = selector
+        ? document.querySelector(selector)
+        : document.getElementById(`cp_portal_event_${data.authType}`);
 
-    if (!container.length) {
+    if (!container) {
         return;
     }
 
-    const appendInfo = (wrapperClass, title, value, className = 'config-address') => container.append(`<p class="${wrapperClass}"><span class="if-title">${title}</span> <span class="${className}">${value}</span></p>`);
+    const appendInfo = (wrapperClass, title, value, className = 'config-address') => {
+        const paragraph = document.createElement('p');
+        paragraph.classList.add(...wrapperClass.split(/\s+/));
+
+        const titleElement = document.createElement('span');
+        titleElement.className = 'if-title';
+        titleElement.textContent = title ?? '';
+
+        const valueElement = document.createElement('span');
+        valueElement.className = className;
+        valueElement.textContent = value ?? '';
+
+        paragraph.append(titleElement, document.createTextNode(' '), valueElement);
+        container.appendChild(paragraph);
+        return valueElement;
+    };
 
     data.ipAddress && appendInfo('flex-50', langText.cp_portal_ifconfig_ip_address, data.ipAddress);
     data.macAddress && appendInfo('flex-50', langText.cp_portal_ifconfig_mac_address, data.macAddress);
@@ -633,12 +662,12 @@ $.clientInfo = async (data, selector = null) => {
         appendInfo('flex-100', langText.cp_session_start_time, formatted, 'config-info');
     }
 
-    if (data.acc_session_timeout != null && $('.wrapperTimeLeft').length === 0) {
+    if (data.acc_session_timeout != null && !document.querySelector('.wrapperTimeLeft')) {
         let timeLeft = parseInt(data.acc_session_timeout, 10);
         const sinceLogon = (Date.now() / 1000) - parseInt(data.startTime, 10);
         timeLeft = Math.max(timeLeft - sinceLogon, 0);
 
-        appendInfo('wrapperTimeLeft flex-100', langText.cp_session_time_left, updateTimeLeft(timeLeft), 'time-left-value');
+        const timeLeftElement = appendInfo('wrapperTimeLeft flex-100', langText.cp_session_time_left, updateTimeLeft(timeLeft), 'time-left-value');
 
         const timer = setInterval(() => {
             timeLeft -= 60;
@@ -659,7 +688,7 @@ $.clientInfo = async (data, selector = null) => {
                 });
             }
 
-            $('.wrapperTimeLeft .time-left-value').text(updateTimeLeft(timeLeft));
+            timeLeftElement.textContent = updateTimeLeft(timeLeft);
         }, 60000);
     }
 };
@@ -829,7 +858,10 @@ $.connectionLogon = (data) => {
             window.location.reload();
         }
     } else {
-        $('#inputUsername, #inputPassword').val('');
+        const usernameInput = document.getElementById('inputUsername');
+        const passwordInput = document.getElementById('inputPassword');
+        if (usernameInput) usernameInput.value = '';
+        if (passwordInput) passwordInput.value = '';
 
         if (settings.login.control && settings.login.attempts > 0) {
             attempt++;
@@ -856,19 +888,21 @@ $.connectionStatus = (data) => {
     }
 
     if (data.clientState == 'AUTHORIZED') {
-        $('#login_normal').addClass('d-none');
-        $('#logout_undefined').removeClass('d-none');
+        document.getElementById('login_normal')?.classList.add('d-none');
+        document.getElementById('logout_undefined')?.classList.remove('d-none');
     } else if (data.authType == 'none') {
-        $('#login_normal').addClass('d-none');
-        $('#login_none').removeClass('d-none');
+        document.getElementById('login_normal')?.classList.add('d-none');
+        document.getElementById('login_none')?.classList.remove('d-none');
     } else {
         if (settings.login.control && settings.login.attempts > 0 && $.isAttempt(data)) {
             $.connectionBlocked(data.local);
         }
-        $('#login_normal').removeClass('d-none');
+        document.getElementById('login_normal')?.classList.remove('d-none');
     }
 
-    $('.row, .footer-isp-info').addClass('ready');
+    document.querySelectorAll('.row, .footer-isp-info').forEach(element => {
+        element.classList.add('ready');
+    });
 }
 
 $.isAttempt = (data) => {

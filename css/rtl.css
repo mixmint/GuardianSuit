@@ -32,8 +32,8 @@
                 left: unset;
                 border-top-left-radius: unset;
                 border-bottom-left-radius: unset;
-                border-top-right-radius: 5px;
-                border-bottom-right-radius: 5px;
+                border-top-right-radius: var(--input_field_before_border_radius, 5px);
+                border-bottom-right-radius: var(--input_field_before_border_radius, 5px);
             }
         }
         #qrcode {
@@ -43,7 +43,7 @@
             &::after {
                 transform: translateX(calc(-50% + 5px));
                 border-right: unset;
-                border-left: 1px solid var(--input_field_placeholder_color, transparent);
+                border-left: 1px solid var(--qrcode_scanner_color, transparent);
             }
         }
     }
