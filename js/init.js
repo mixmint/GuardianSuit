@@ -1,5 +1,5 @@
 /**
- * @version 3.0.0
+ * @version 3.0.8
  * @package GuardianSuit - Multilanguage Captive Portal Template for OPNsense
  * @author Mirosław Majka (mix@proask.pl)
  * @copyright (C) 2025 Mirosław Majka <mix@proask.pl>
