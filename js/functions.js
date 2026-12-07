@@ -1,5 +1,5 @@
 /**
- * @version 3.0.8
+ * @version 3.0.9
  * @package GuardianSuit - Multilanguage Captive Portal Template for OPNsense
  * @author Mirosław Majka (mix@proask.pl)
  * @copyright (C) 2025 Mirosław Majka <mix@proask.pl>
@@ -1115,6 +1115,7 @@ $.initKeyboardAccessibility = () => {
         "#logoff",
         ".cpModal-button-close",
         "a.current",
+        "#qrcode",
         "#menuTrigger"
     ];
 
