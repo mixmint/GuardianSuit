@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Ulwazi malunga nomboneleli we-intanethi"
     },
+    "attr_logo": {
+        "aria-label": "Ilogo yomnikezeli we-intanethi"
+    },
     "menu": {
         "title": "Menu yeGuardianSuit",
         "item1": {

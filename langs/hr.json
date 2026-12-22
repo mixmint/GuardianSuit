@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informacije o internetskom pružatelju"
     },
+    "attr_logo": {
+        "aria-label": "Logo davatelja internetskih usluga"
+    },
     "menu": {
         "title": "GuardianSuit Izbornik",
         "item1": {

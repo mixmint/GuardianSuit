@@ -215,12 +215,21 @@
         border-radius: var(--logo_bg_border_radius, 6px);
         width: max-content;
         padding: 1em;
-        img {
-            width: 140px;
-            height: 140px;
-            max-width: unset;
+        position: relative;
+        &:before {
+            content: "";
+            display: block;
+            width: 150px;
+            height: 150px;
+            position: relative;
+            background-image: var(--logo_img, url('/images/default-logo.svg'));
+            background-size: 100% auto;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 1;
         }
     }
+
     .heading {
         margin: auto;
         padding-left: 30px;

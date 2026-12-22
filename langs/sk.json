@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informácie o vašom poskytovateľovi internetových služieb"
     },
+    "attr_logo": {
+        "aria-label": "Logo poskytovateľa internetu"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

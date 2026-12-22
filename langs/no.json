@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informasjon om Internett-leverandør"
     },
+    "attr_logo": {
+        "aria-label": "Logo for internettleverandøren"
+    },
     "menu": {
         "title": "GuardianSuit Meny",
         "item1": {

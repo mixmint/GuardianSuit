@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Amakuru yerekeye utanga serivisi z'Interneti"
     },
+    "attr_logo": {
+        "aria-label": "Ikirangantego cy'umutanga serivisi y'Interineti"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

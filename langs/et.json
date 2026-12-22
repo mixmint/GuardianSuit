@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Teave internetiteenuse pakkuja kohta"
     },
+    "attr_logo": {
+        "aria-label": "Interneti teenusepakkuja logo"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

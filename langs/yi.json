@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "אינפֿאָרמאַציע וועגן אינטערנעט סערוויס פּראַוויידער"
     },
+    "attr_logo": {
+        "aria-label": "לאָגאָ פֿון אינטערנעט-סאַפּלייער"
+    },
     "menu": {
         "title": "GuardianSuit מעניו",
         "item1": {

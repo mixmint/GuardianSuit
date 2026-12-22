@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Información sobre o provedor de internet"
     },
+    "attr_logo": {
+        "aria-label": "Logotipo do provedor de Internet"
+    },
     "menu": {
         "title": "Menú GuardianSuit",
         "item1": {

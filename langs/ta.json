@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "இணைய சேவை வழங்கி பற்றிய தகவல்கள்"
     },
+    "attr_logo": {
+        "aria-label": "இணையச் சேவை வழங்கியின் சின்னம்"
+    },
     "menu": {
         "title": "GuardianSuit மெனு",
         "item1": {

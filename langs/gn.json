@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Marandu internet me'ẽha rehegua"
     },
+    "attr_logo": {
+        "aria-label": "Internet me'ẽha ta'ãnga"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

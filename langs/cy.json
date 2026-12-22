@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Gwybodaeth am ddarparwr rhyngrwyd"
     },
+    "attr_logo": {
+        "aria-label": "Logo darparwr gwasanaeth rhyngrwyd"
+    },
     "menu": {
         "title": "Dewislen GuardianSuit",
         "item1": {

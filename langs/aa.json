@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Macluumaadka bixiyaha internetka"
     },
+    "attr_logo": {
+        "aria-label": "Logo internetka bixiyaha"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

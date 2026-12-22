@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Agahdariyên li ser pêşkêşkerê Internetê"
     },
+    "attr_logo": {
+        "aria-label": "Logo ya peydaçûyê internêtê"
+    },
     "menu": {
         "title": "Menu GuardianSuit",
         "item1": {

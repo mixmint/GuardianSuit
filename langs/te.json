@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "ఇంటర్నెట్ ప్రదాత సమాచారం"
     },
+    "attr_logo": {
+        "aria-label": "ఇంటర్నెట్ సేవా సంస్థ లోగో"
+    },
     "menu": {
         "title": "GuardianSuit మెనూ",
         "item1": {

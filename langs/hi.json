@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "इंटरनेट प्रदाता की जानकारी"
     },
+    "attr_logo": {
+        "aria-label": "इंटरनेट प्रदाता का लोगो"
+    },
     "menu": {
         "title": "GuardianSuit मेनू",
         "item1": {

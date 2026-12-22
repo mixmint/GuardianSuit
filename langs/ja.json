@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "インターネットサービスプロバイダ情報"
     },
+    "attr_logo": {
+        "aria-label": "インターネットプロバイダーのロゴ"
+    },
     "menu": {
         "title": "GuardianSuit メニュー",
         "item1": {

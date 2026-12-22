@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "ইন্টারনেট প্রদানকারীর তথ্য"
     },
+    "attr_logo": {
+        "aria-label": "ইন্টারনেট সরবরাহকারীর লোগো"
+    },
     "menu": {
         "title": "GuardianSuit মেনু",
         "item1": {

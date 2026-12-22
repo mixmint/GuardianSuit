@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "زانیاری سەبارەت بە دابەشکەری ئینتەرنێت"
     },
+    "attr_logo": {
+        "aria-label": "لۆگۆی دابەشکەری خزمەتگوزاری ئینتەرنێت"
+    },
     "menu": {
         "title": "مێنووی GuardianSuit",
         "item1": {

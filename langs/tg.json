@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Маълумот дар бораи провайдери интернет"
     },
+    "attr_logo": {
+        "aria-label": "Логои провайдери интернет"
+    },
     "menu": {
         "title": "Меню GuardianSuit",
         "item1": {

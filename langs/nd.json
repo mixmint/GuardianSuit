@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Imininingwane ngomhlinzeki we-intanethi"
     },
+    "attr_logo": {
+        "aria-label": "Ilogo yomhlinzeki wenethiwekhi"
+    },
     "menu": {
         "title": "GuardianSuit Menyu",
         "item1": {

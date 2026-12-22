@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informācija par interneta pakalpojumu sniedzēju"
     },
+    "attr_logo": {
+        "aria-label": "Interneta pakalpojuma sniedzēja logotips"
+    },
     "menu": {
         "title": "GuardianSuit Izvēlne",
         "item1": {

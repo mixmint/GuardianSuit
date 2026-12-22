@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Інфармацыя пра провайдара інтэрнэту"
     },
+    "attr_logo": {
+        "aria-label": "Лагатып інтэрнэт-правайдара"
+    },
     "menu": {
         "title": "GuardianSuit Меню",
         "item1": {

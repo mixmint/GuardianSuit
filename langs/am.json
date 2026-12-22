@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "የኢንተርኔት አገልግሎት መረጃ"
     },
+    "attr_logo": {
+        "aria-label": "የኢንተርኔት አገልግሎት ሰጪ ሎጎ"
+    },
     "menu": {
         "title": "GuardianSuit ምናሌ",
         "item1": {

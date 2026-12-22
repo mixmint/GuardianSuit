@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Ɛntɛrnɛti baarakɛla kibaru"
     },
+    "attr_logo": {
+        "aria-label": "Ɛntɛrinɛti di-baga ta togo-muru"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "ਇੰਟਰਨੈੱਟ ਪ੍ਰਦਾਤਾ ਬਾਰੇ ਜਾਣਕਾਰੀ"
     },
+    "attr_logo": {
+        "aria-label": "ਇੰਟਰਨੈੱਟ ਸੇਵਾ ਪ੍ਰਦਾਤਾ ਦਾ ਲੋਗੋ"
+    },
     "menu": {
         "title": "GuardianSuit ਮੀਨੂ",
         "item1": {

@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Taarifa kuhusu mtoa huduma wa intaneti"
     },
+    "attr_logo": {
+        "aria-label": "Nembo ya mtoa huduma ya intaneti"
+    },
     "menu": {
         "title": "Menyu ya GuardianSuit",
         "item1": {

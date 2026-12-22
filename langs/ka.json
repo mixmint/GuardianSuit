@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "ინტერნეტ პროვაიდერის ინფორმაცია"
     },
+    "attr_logo": {
+        "aria-label": "ინტერნეტ მიმწოდებლის ლოგო"
+    },
     "menu": {
         "title": "GuardianSuit მენიუ",
         "item1": {

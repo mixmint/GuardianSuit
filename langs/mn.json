@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Интернэт үйлчилгээ үзүүлэгчийн мэдээлэл"
     },
+    "attr_logo": {
+        "aria-label": "Интернэт үйлчилгээ үзүүлэгчийн лого"
+    },
     "menu": {
         "title": "GuardianSuit цэс",
         "item1": {

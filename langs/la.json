@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informationes de provisore interretiali"
     },
+    "attr_logo": {
+        "aria-label": "Insigne provisoris interretialis"
+    },
     "menu": {
         "title": "GuardianSuit Index",
         "item1": {

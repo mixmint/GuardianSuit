@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "معلومات عن مزود خدمة الإنترنت"
     },
+    "attr_logo": {
+        "aria-label": "شعار مزود خدمة الإنترنت"
+    },
     "menu": {
         "title": "قائمة GuardianSuit",
         "item1": {
