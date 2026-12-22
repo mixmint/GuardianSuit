@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Fakamatala ki he tokonaki 'initaneti"
     },
+    "attr_logo": {
+        "aria-label": "Fakaʻilonga ʻo e tokonaki 'initaneti"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

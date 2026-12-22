@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "ព័ត៌មានអំពីអ្នកផ្តល់សេវាអ៊ីនធឺណិត"
     },
+    "attr_logo": {
+        "aria-label": "រូបតំណាងរបស់អ្នកផ្គត់ផ្គង់អ៊ីនធឺណិត"
+    },
     "menu": {
         "title": "ម៉ឺនុយ GuardianSuit",
         "item1": {

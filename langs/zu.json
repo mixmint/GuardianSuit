@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Ulwazi ngomphakeli wesevisi ye-inthanethi"
     },
+    "attr_logo": {
+        "aria-label": "Ilologo lenkampani ye-inthanethi"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

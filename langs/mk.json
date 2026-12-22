@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Информации за интернет провајдерот"
     },
+    "attr_logo": {
+        "aria-label": "Лого на давателот на интернет услуги"
+    },
     "menu": {
         "title": "GuardianSuit Мени",
         "item1": {

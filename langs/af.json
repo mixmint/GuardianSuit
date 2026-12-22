@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Inligting oor internetverskaffer"
     },
+    "attr_logo": {
+        "aria-label": "Logo van die internetdiensverskaffer"
+    },
     "menu": {
         "title": "GuardianSuit Spyskaart",
         "item1": {

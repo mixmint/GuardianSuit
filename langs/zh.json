@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "互联网服务提供商信息"
     },
+    "attr_logo": {
+        "aria-label": "互联网服务提供商标志"
+    },
     "menu": {
         "title": "GuardianSuit 菜单",
         "item1": {

@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "အင်တာနက်ပေးသည့်ဝန်ဆောင်မှုအချက်အလက်များ"
     },
+    "attr_logo": {
+        "aria-label": "အင်တာနက်ပံ့ပိုးသူ၏ လိုဂို"
+    },
     "menu": {
         "title": "GuardianSuit မီနူး",
         "item1": {

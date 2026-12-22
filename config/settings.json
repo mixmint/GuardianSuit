@@ -153,6 +153,7 @@
         "bg_left_side_blend": "linear-gradient(0deg, #005f6b4d 0%, #005f6bbf 83.85%)",
         "left_side_shadow": "0 0 40px 0 rgba(0, 0, 0, .35)",
         "bg_color_right_side": "rgba(249, 253, 255, 1)",
+        "logo_img": "url('/images/logo.svg')",
         "logo_bg_color": "rgba(249, 253, 255, 1)",
         "logo_bg_border_radius": "6px 6px 6px 6px",
         "bg_img_right_side": "",
@@ -309,6 +310,5 @@
                 "zoom": 1.00
             }
         }
-    },
-    "logo": "/images/logo.svg"
+    }
 }

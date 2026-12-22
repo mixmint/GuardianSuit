@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Fa'amatalaga e uiga i le kamupani intaneti"
     },
+    "attr_logo": {
+        "aria-label": "Logo o le kamupani intaneti"
+    },
     "menu": {
         "title": "Lisi o GuardianSuit",
         "item1": {

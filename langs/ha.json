@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Bayanai game da mai bayar da intanet"
     },
+    "attr_logo": {
+        "aria-label": "Tambarin mai samar da intanet"
+    },
     "menu": {
         "title": "Menu GuardianSuit",
         "item1": {

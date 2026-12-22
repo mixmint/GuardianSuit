@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Tlhahisoleseling ka mofani oa Inthanete"
     },
+    "attr_logo": {
+        "aria-label": "Letšoao la mofani oa inthanete"
+    },
     "menu": {
         "title": "Menu ea GuardianSuit",
         "item1": {

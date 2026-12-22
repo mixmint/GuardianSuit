@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Imininingwane ngemhlinzeki we-inthanethi"
     },
+    "attr_logo": {
+        "aria-label": "Logo lenikhiwetfwa lenkonzo ye-inthanethi"
+    },
     "menu": {
         "title": "Imenyu ye-GuardianSuit",
         "item1": {

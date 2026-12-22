@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "د انټرنېټ چمتوونکي په اړه معلومات"
     },
+    "attr_logo": {
+        "aria-label": "د انټرنټ خدمت چمتوونکي لوګو"
+    },
     "menu": {
         "title": "د GuardianSuit مینو",
         "item1": {

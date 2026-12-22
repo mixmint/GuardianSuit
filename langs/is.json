@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Upplýsingar um internets þjónustuaðila"
     },
+    "attr_logo": {
+        "aria-label": "Merki internetaþjónustuaðila"
+    },
     "menu": {
         "title": "GuardianSuit Valmynd",
         "item1": {

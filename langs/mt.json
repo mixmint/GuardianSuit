@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informazzjoni dwar il-fornitur tal-internet"
     },
+    "attr_logo": {
+        "aria-label": "Logo tal-fornitur tal-internet"
+    },
     "menu": {
         "title": "Menu GuardianSuit",
         "item1": {

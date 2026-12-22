@@ -37,16 +37,19 @@ All history, issues, releases, and existing links will remain preserved by GitHu
 - [Net animation](https://opnsense.myhome.cool:8007)
 - [Rings animation](https://opnsense.myhome.cool:8008)
 - [Waves animation](https://opnsense.myhome.cool:8009)
+- [Japanese night theme with fog animation - a custom design creation prepared with GuardianTailor](https://opnsense.myhome.cool:8000)
 
 <p>login: demo<br />password: demo</p>
 
-<p><img src="images/screenshot.webp" alt="" /></p>
+<p><img src="images/screenshot.webp" alt="GuardianSuit captive portal preview" /></p>
 
-## ⚖️ License and Commercial Version
+## ⚖️ License
 
-- Current and future versions of the template (v2.2.0 and above) are free for non-commercial use only.
-- A commercial version will be released soon, including additional features and available for use in commercial projects.
-- Features available in the free version remain compliant with the non-commercial use policy, and any premium features present in the commercial version will not be included in the GPL/free version.
+GuardianSuit is distributed under the **GNU General Public License v3 (GPL-3.0)**. The full license text is available in the [LICENSE](LICENSE) file.
+
+The GPL permits use, modification and redistribution, including commercial use, subject to its terms. Any distributed modified versions must remain licensed under GPL-3.0 and include the corresponding source or an offer to provide it.
+
+Commercial support, customization and separately licensed premium products may be available from the project author. Those services or products do not change the license of this repository.
 
 ## 🌐 Multilingual Support
 
@@ -180,7 +183,7 @@ Based on the keys of the langs variable object, the template will automatically 
 
 If only one translation language is defined in the "langs" group, then the language switcher will not be included in the layout. The language translation will be based on the language defined in the "default_lang" key.
 
-The base64 logo is set in the **settings.json** file. Due to the universal application, the frame of the image of the logo must keep the proportions of a square.
+The logo is configured with the `logo_img` key in `settings/css_params` using a CSS `url(...)` value, for example `url('/images/logo.svg')`. It can also point to an embedded base64 data URL. The logo image should use a square frame for consistent layout across themes. This CSS-variable-based configuration is also important for future integration with GuardianTailor: an older imperative implementation using `updateLogo()` would make automated theme customization and preview generation harder, as it would depend on runtime JavaScript DOM updates instead of declarative configuration data.
 
 ## Login Control Configuration Group `"login"`
 
@@ -224,13 +227,13 @@ The menu can be enabled and positioned directly from the layout configuration gr
 - `enable_rules` – Enables or disables the required consent to the provisions contained in the ISP provider's Regulations.  
 - `enable_menu` – Enables or disables the Offcanvas Menu.
 - `qrcode_scanner` – Enables or disables QR scanning using the device camera. The scanner reads a QR code containing login credentials.
-- `qrcode_scanner_autologin` – When enabled, automatically submits the credentials read from a QR code. When disabled, the scanner does not submit them or populate the username and password fields. Requires `qrcode_scanner` to be enabled.
+- `qrcode_scanner_autologin` – When enabled, automatically submits the credentials read from a QR code. When disabled, the scanner populates the username and password fields but leaves submission to the user. Requires `qrcode_scanner` to be enabled.
 - `menu_position` – Defines the menu position (left or right).
 - `redirect_url` – Redirection url address. If the value is not set or the set value is not a valid url address, the redirection functionality to the specified address will not be implemented.
 
 #### 📷 QR Code Scanner
 
-The scanner itself was relatively straightforward to integrate. Building and operating the complete QR credential delivery workflow is considerably more complex: it involves securely preparing and issuing codes and supporting the process that delivers them to users. The lack of an integrated QR provisioning and protection workflow applies specifically to GuardianSuit, which is publicly distributed for non-commercial use. The complete workflow and its supporting safeguards will be provided with the commercial template bundles GuardianTuxedo and GuardianTailcoat through GuardianTailor, GuardianFabric, and GuardianAtelier. These safeguards do not encrypt the basic JSON payload described below; its credentials remain readable by anyone who can scan or decode the QR code.
+The scanner itself was relatively straightforward to integrate. Building and operating the complete QR credential delivery workflow is considerably more complex: it involves securely preparing and issuing codes and supporting the process that delivers them to users. The lack of an integrated QR provisioning and protection workflow applies specifically to GuardianSuit, which is publicly distributed under GPL-3.0. The complete workflow and its supporting safeguards will be provided with the commercial template bundles GuardianTuxedo and GuardianTailcoat through GuardianTailor, GuardianFabric, and GuardianAtelier. These safeguards do not encrypt the basic JSON payload described below; its credentials remain readable by anyone who can scan or decode the QR code.
 
 To use the scanner with a QR code prepared independently, encode a JSON object directly as the QR code's text payload:
 
@@ -240,14 +243,12 @@ To use the scanner with a QR code prepared independently, encode a JSON object d
 
 Both `user` and `password` must be present and contain non-empty values. The scanner parses the QR payload as JSON and accepts it only when both values are present. The payload is not encrypted: the credentials are stored in the QR code as readable text and can be recovered by anyone who scans or otherwise decodes it. Treat the QR code as a credential, share it only through a suitably protected channel, and use credentials with an appropriate scope and lifetime.
 
-Menu position automatically adapts to LTR / RTL layouts
-
-On small screens, the menu width adjusts automatically for optimal usability
-
 #### 🌐 Menu Definition in Language Files
 
 All menu elements are defined inside language JSON files (e.g. en.json, pl.json).
 This allows full multilingual support and easy customization without touching JavaScript code.
+
+The offcanvas menu position follows the active LTR or RTL layout, and its width automatically adjusts on small screens for comfortable usability.
 
 #### 📦 Menu Structure
 
@@ -376,7 +377,7 @@ This ensures visual consistency and accessibility without manual styling
 ```
 
 - `a11y` – global accessibility toggle - when false, other options are ignored  
-- `a11y_contrast` – automatically adjusts the color contrast of modals and UI elements to make them easier to read, this is based on the `a11y_factor` and `a11y_treshhold` parameters  
+- `a11y_contrast` – automatically adjusts the color contrast of modals and UI elements to make them easier to read, this is based on the `a11y_factor` and `a11y_threshold` parameters  
 - `a11y_keyboard` – enables keyboard shortcut support:
   - ⇧ Shift (left) + ⌥ Alt (left) + U - focus on the Username field  
   - ⇧ Shift (left) + ⌥ Alt (left) + P - focus on the Password field  
@@ -487,8 +488,11 @@ This ensures visual consistency and accessibility without manual styling
 				<td>Background color of the logo container</td>
 			</tr>
 			<tr>
+				<td>"logo_img": "url('/images/logo.svg')"</td>
+				<td>Logo image CSS URL or embedded data URL</td>
+			</tr>
+			<tr>
 				<td>"logo_bg_border_radius": "6px 6px 6px 6px"</td>
-				<td>←&nbsp;15&nbsp;→</td>
 				<td>Border radius of the logo container</td>
 			</tr>
 			<tr>
@@ -597,9 +601,17 @@ This ensures visual consistency and accessibility without manual styling
 				<td>Background color of input prefix element</td>
 			</tr>
 			<tr>
+				<td>"input_field_before_border_radius": "5px 0px 0px 5px"</td>
+				<td>Border radius of the input prefix element</td>
+			</tr>
+			<tr>
 				<td>"input_field_after_bg_color": "#00b5cb"</td>
 				<td>←&nbsp;37&nbsp;→</td>
 				<td>Background color of input suffix element</td>
+			</tr>
+			<tr>
+				<td>"input_field_after_border_radius": ""</td>
+				<td>Border radius of the input suffix element</td>
 			</tr>
 			<tr>
 				<td>"input_field_placeholder_color": "#373a3c"</td>
@@ -677,6 +689,18 @@ This ensures visual consistency and accessibility without manual styling
 				<td>Border radius of right panel content wrapper</td>
 			</tr>
 			<tr>
+				<td>"flags_outline_color": "#eeeeee"</td>
+				<td>Default outline color of language flags</td>
+			</tr>
+			<tr>
+				<td>"flags_outline_hover_color": "#f12184"</td>
+				<td>Hover outline color of language flags</td>
+			</tr>
+			<tr>
+				<td>"flags_outline_active_color": "#41aab9"</td>
+				<td>Active outline color of language flags</td>
+			</tr>
+			<tr>
 				<td>"helper_bg_color": "#00b5cb"</td>
 				<td>←&nbsp;53&nbsp;→</td>
 				<td>Background color of the TourGuide helper button</td>
@@ -692,7 +716,15 @@ This ensures visual consistency and accessibility without manual styling
 				<td>Width and height of the TourGuide helper button</td>
 			</tr>
 			<tr>
-			<td>"offcanvas_margin": "15px"</td>
+				<td>"qrcode_scanner_color": "#00b5cb"</td>
+				<td>QR scanner button text/icon color</td>
+			</tr>
+			<tr>
+				<td>"qrcode_scanner_hover_color": "#f12184"</td>
+				<td>QR scanner button hover text/icon color</td>
+			</tr>
+			<tr>
+				<td>"offcanvas_margin": "15px"</td>
 				<td>←&nbsp;56&nbsp;→</td>
 				<td>Margin around the offcanvas menu</td>
 			</tr>
@@ -886,4 +918,4 @@ The following effects are available: **birds**, **cells**, **fog**, **globe**, *
 - Introduced a new interactive Accessibility Tour Guide (TourGuide) compliant with WCAG 2.1 AA.
 - Automatic locale and flag mapping has been added, updating flags and locales based on the browser's language while keeping two-letter language codes unchanged.
 - Added a new **Offcanvas Menu** with configurable position and items.
-- New translations generated using AI for multiple languages, including new locales: Shona (`sn`), Tongan (`to`), Telugu (`te`), Tamil (`ta`), Samoan (`sm`), Punjabi (`pa`), Norwegian Nynorsk (`nn`), Marathi (`mr`), Malayalam (`ml`), Kannada (`kn`), Latin (`la`), Maori (`mi`), Kazakh (`kk`), Abkhazian (`ab`), Luxembourgish (`lb`), Aymara (`ay`), Guarani (`gn`), Quechua (`qu`), and Belarusian (`be`).
+- New translations generated using AI for multiple languages, including new locales: Shona (`sn`), Tongan (`to`), Telugu (`te`), Tamil (`ta`), Samoan (`sm`), Punjabi (`pa`), Norwegian Nynorsk (`nn`), Marathi (`mr`), Malayalam (`ml`), Kannada (`kn`), Latin (`la`), Maori (`mi`), Kazakh (`kk`), Luxembourgish (`lb`), Aymara (`ay`), Guarani (`gn`), Quechua (`qu`), and Belarusian (`be`).

@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "අන්තර්ජාල සේවා සපයන්නා පිළිබඳ තොරතුරු"
     },
+    "attr_logo": {
+        "aria-label": "අන්තර්ජාල සැපයුම්කරුගේ ලාංඡනය"
+    },
     "menu": {
         "title": "GuardianSuit මෙනුව",
         "item1": {

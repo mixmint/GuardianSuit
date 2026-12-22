@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Ինտերնետ մատակարարի տեղեկություններ"
     },
+    "attr_logo": {
+        "aria-label": "Ինտերնետ մատակարարի լոգոն"
+    },
     "menu": {
         "title": "GuardianSuit Մենյու",
         "item1": {

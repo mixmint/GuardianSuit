@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Internet hornitzaileari buruzko informazioa"
     },
+    "attr_logo": {
+        "aria-label": "Interneterako hornitzailearen logoa"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

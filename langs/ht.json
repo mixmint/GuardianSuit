@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Enfòmasyon sou founisè entènet la"
     },
+    "attr_logo": {
+        "aria-label": "Logo founisè intènet la"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

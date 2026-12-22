@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Internet provayderi haqida ma’lumot"
     },
+    "attr_logo": {
+        "aria-label": "Internet provayderining logotipi"
+    },
     "menu": {
         "title": "GuardianSuit Menyu",
         "item1": {

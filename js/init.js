@@ -1,5 +1,5 @@
 /**
- * @version 3.0.9
+ * @version 3.1.0
  * @package GuardianSuit - Multilanguage Captive Portal Template for OPNsense
  * @author Mirosław Majka (mix@proask.pl)
  * @copyright (C) 2025 Mirosław Majka <mix@proask.pl>
@@ -13,7 +13,6 @@ const initializePortal = async () => {
     setupLanguage();
     initializeVantaEffect();
     useWCAG();
-    updateLogo();
     setupRulesSection();
     configureInputFocusBehavior();
     setupAuthHandlers();
@@ -199,61 +198,6 @@ const initializeVantaEffect = () => {
             });
         }
     });
-};
-
-const updateLogo = async () => {
-    const logoContainer = document.querySelector('#logo');
-    const fallback = '/images/default-logo.svg';
-    const extensions = ['svg', 'png', 'jpg'];
-    const basePath = '/images/logo';
-    
-    const setLogo = (src) => {
-        if (!logoContainer) {
-            return;
-        }
-
-        const image = document.createElement('img');
-        image.className = 'brand-logo';
-        image.src = src;
-        image.height = 150;
-        image.width = 150;
-        image.alt = 'Logo';
-        logoContainer.replaceChildren(image);
-    };
-
-    if (settings.logo && settings.logo.startsWith('data:image/')) {
-        setLogo(settings.logo);
-
-        return;
-    }
-
-    if (settings.logo && typeof settings.logo === 'string') {
-        try {
-            const res = await fetch(settings.logo, { method: 'HEAD' });
-
-            if (res.ok) {
-                setLogo(settings.logo);
-
-                return;
-            }
-        } catch (e) {}
-    }
-
-    const urls = extensions.map(ext => `${basePath}.${ext}`);
-
-    for (const url of urls) {
-        try {
-            const res = await fetch(url, { method: 'HEAD' });
-
-            if (res.ok) {
-                setLogo(url);
-
-                return;
-            }
-        } catch (e) {}
-    }
-
-    setLogo(fallback);
 };
 
 const setupLanguage = async () => {

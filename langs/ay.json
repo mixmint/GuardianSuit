@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Internet churirita yatiyāwinaka"
     },
+    "attr_logo": {
+        "aria-label": "Internet churañataki logo"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

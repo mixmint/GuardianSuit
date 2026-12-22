@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Fampahalalana momba ny mpamatsy internet"
     },
+    "attr_logo": {
+        "aria-label": "Sary famantarana ny mpamatsy aterineto"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

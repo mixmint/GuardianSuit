@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "དྲ་རྒྱའི་ཞབས་ཞུ་མཁོ་སྤྲོད་པའི་གནས་ཚུལ།"
     },
+    "attr_logo": {
+        "aria-label": "དྲ་རྒྱའི་ཞབས་ཞུ་སྤྲོད་མཁན་གྱི་ལས་རྟགས།"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

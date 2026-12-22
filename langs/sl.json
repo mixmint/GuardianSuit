@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informacije o ponudniku interneta"
     },
+    "attr_logo": {
+        "aria-label": "Logotip ponudnika internetnih storitev"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

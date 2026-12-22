@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informacija apie interneto tiekėją"
     },
+    "attr_logo": {
+        "aria-label": "Interneto tiekėjo logotipas"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

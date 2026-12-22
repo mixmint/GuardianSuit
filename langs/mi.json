@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Kōrero mō te kaiwhakarato ipurangi"
     },
+    "attr_logo": {
+        "aria-label": "Tohu o te kaiwhakarato ipurangi"
+    },
     "menu": {
         "title": "GuardianSuit Menu",
         "item1": {

@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Amakuru ku muhezangurisha w'Internet"
     },
+    "attr_logo": {
+        "aria-label": "Ikirangamuntu c'umutunzi w'ikoranabuhanga ry'Internet"
+    },
     "menu": {
         "title": "Ibikubiyemo GuardianSuit",
         "item1": {

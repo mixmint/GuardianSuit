@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Πληροφορίες για τον πάροχο διαδικτύου"
     },
+    "attr_logo": {
+        "aria-label": "Λογότυπο παρόχου διαδικτύου"
+    },
     "menu": {
         "title": "Μενού GuardianSuit",
         "item1": {

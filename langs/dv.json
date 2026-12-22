@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "އިންޓަރނެޓް ސަރވިސް ޑިވައްޔާރުގައި އިންފޯމޭޝަން"
     },
+    "attr_logo": {
+        "aria-label": "އިންޓަރނެޓް ސަރވިސް ޕްރޮވައިޑަރގެ ލޯގޯ"
+    },
     "menu": {
         "title": "GuardianSuit މެނު",
         "item1": {

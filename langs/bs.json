@@ -7,6 +7,9 @@
     "attr_isp_info": {
         "aria-label": "Informacije o internet provajderu"
     },
+    "attr_logo": {
+        "aria-label": "Logo internet provajdera"
+    },
     "menu": {
         "title": "GuardianSuit Meni",
         "item1": {
